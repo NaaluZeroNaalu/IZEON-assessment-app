@@ -1,4 +1,4 @@
-const RAW_API_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+const RAW_API_URL = import.meta.env.VITE_API_BASE_URL || "https://izeon-assessment-server.vercel.app/";
 const API_BASE_URL = RAW_API_URL.replace(/\/$/, "");
 
 // In-flight active requests cache to deduplicate simultaneous duplicate clicks
