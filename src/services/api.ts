@@ -1,5 +1,8 @@
 const RAW_API_URL = import.meta.env.VITE_API_BASE_URL || "https://izeon-assessment-server.vercel.app/";
-const API_BASE_URL = RAW_API_URL.replace(/\/$/, "");
+// Normalise: strip trailing slashes and make sure the base ends with /api
+// (so VITE_API_BASE_URL works whether or not it includes "/api")
+const TRIMMED_API_URL = RAW_API_URL.replace(/\/+$/, "");
+const API_BASE_URL = TRIMMED_API_URL.endsWith("/api") ? TRIMMED_API_URL : `${TRIMMED_API_URL}/api`;
 
 // In-flight active requests cache to deduplicate simultaneous duplicate clicks
 const activeInFlightRequests = new Map<string, Promise<any>>();
