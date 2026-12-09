@@ -1209,7 +1209,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] text-slate-500 font-medium">
-                    Strictly Live Active Sessions • Auto-refreshed via WebSockets
+                    Strictly Live Active Sessions • Auto-refreshed every 5 seconds
                   </span>
                 </div>
               </div>
