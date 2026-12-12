@@ -11,7 +11,8 @@ export type QuestionCategory =
   | "NETWORKING"
   | "CLOUD"
   | "AI"
-  | "DIGITAL_MARKETING";
+  | "DIGITAL_MARKETING"
+  | "CYBERSECURITY";
 export type AttemptStatus =
   | "NOT_STARTED"
   | "ROUND_1_IN_PROGRESS"

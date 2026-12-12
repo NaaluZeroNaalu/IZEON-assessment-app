@@ -41,6 +41,7 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
     | "CLOUD_ENGINEER"
     | "AI_ENGINEER"
     | "DIGITAL_MARKETING"
+    | "CYBERSECURITY"
     | "ROUND_1";
   const [activeFilter, setActiveFilter] = useState<FilterType>("ALL");
   const [daSubFilter, setDaSubFilter] = useState<"ALL" | "PYTHON" | "SQL">("ALL");
@@ -107,7 +108,8 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
           "• Round 2 Network Engineer: 5 Questions (10 Pts each = 50 Pts)\n" +
           "• Round 2 Cloud Engineer: 5 Questions (10 Pts each = 50 Pts)\n" +
           "• Round 2 AI Engineer: 5 Questions (10 Pts each = 50 Pts)\n" +
-          "• Round 2 Digital Marketing: 5 Questions (10 Pts each = 50 Pts)\n\n" +
+          "• Round 2 Digital Marketing: 5 Questions (10 Pts each = 50 Pts)\n" +
+          "• Round 2 Cybersecurity: 5 Questions (10 Pts each = 50 Pts)\n\n" +
           "Proceed with auto-standardization?"
       )
     ) {
@@ -199,6 +201,11 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
     return q.targetRole === "Digital Marketing" || q.category === "DIGITAL_MARKETING";
   });
 
+  // Cybersecurity: targetRole === "Cybersecurity" or category === "CYBERSECURITY"
+  const cyberQuestions = r2Questions.filter((q) => {
+    return q.targetRole === "Cybersecurity" || q.category === "CYBERSECURITY";
+  });
+
   // Filtered list based on activeFilter, daSubFilter, and searchQuery
   const filteredQuestions = questions.filter((q) => {
     // Search query filter
@@ -235,6 +242,10 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
 
     if (activeFilter === "DIGITAL_MARKETING") {
       return dmQuestions.some((item) => item.id === q.id);
+    }
+
+    if (activeFilter === "CYBERSECURITY") {
+      return cyberQuestions.some((item) => item.id === q.id);
     }
 
     if (activeFilter === "ROUND_1") {
@@ -287,6 +298,13 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
         </span>
       );
     }
+    if (role === "Cybersecurity") {
+      return (
+        <span className="px-2.5 py-0.5 rounded-md bg-red-100 text-red-900 font-bold text-[10px] border border-red-300">
+          Cybersecurity Track
+        </span>
+      );
+    }
     return (
       <span className="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 font-bold text-[10px] border border-slate-300">
         Common (Round 1)
@@ -334,6 +352,13 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
       return (
         <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 font-bold text-[10px] border border-purple-200">
           AI / ML
+        </span>
+      );
+    }
+    if (cat === "CYBERSECURITY") {
+      return (
+        <span className="px-2 py-0.5 rounded-md bg-red-100 text-red-800 font-bold text-[10px] border border-red-200">
+          CYBERSECURITY
         </span>
       );
     }
@@ -552,6 +577,11 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
               {
                 id: "DIGITAL_MARKETING",
                 label: `Digital Marketing (${dmQuestions.length})`,
+                desc: "5 Questions (50 Pts)",
+              },
+              {
+                id: "CYBERSECURITY",
+                label: `Cybersecurity (${cyberQuestions.length})`,
                 desc: "5 Questions (50 Pts)",
               },
               {
@@ -780,6 +810,28 @@ export const QuestionListModal: React.FC<QuestionListModalProps> = ({
                     {filteredQuestions
                       .filter((q) => dmQuestions.some((item) => item.id === q.id))
                       .map((q, idx) => renderCard(q, idx, "bg-rose-600"))}
+                  </div>
+                </div>
+              )}
+
+              {/* SECTION: CYBERSECURITY TRACK */}
+              {(activeFilter === "ALL" || activeFilter === "CYBERSECURITY") && cyberQuestions.length > 0 && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between bg-slate-900 text-white px-4 py-2.5 rounded-2xl border border-slate-800 shadow-sm">
+                    <div className="flex items-center gap-2.5">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-red-500/20 text-red-300 font-extrabold text-[11px] uppercase border border-red-400/30 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-red-400" />
+                        Cybersecurity Track ({cyberQuestions.length} Questions • 50 Pts Total)
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-slate-300">
+                      5 Threat Detection, AppSec & Vulnerability Questions • 10 Pts Each
+                    </span>
+                  </div>
+                  <div className="space-y-3">
+                    {filteredQuestions
+                      .filter((q) => cyberQuestions.some((item) => item.id === q.id))
+                      .map((q, idx) => renderCard(q, idx, "bg-red-600"))}
                   </div>
                 </div>
               )}

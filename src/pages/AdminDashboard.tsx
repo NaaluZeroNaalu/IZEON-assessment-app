@@ -950,6 +950,8 @@ export const AdminDashboard: React.FC = () => {
                                 ? "🤖 AI Engineer"
                                 : student.position === "Digital Marketing"
                                 ? "📈 Digital Marketing"
+                                : student.position === "Cybersecurity"
+                                ? "🛡️ Cybersecurity"
                                 : "💻 Software Dev"}
                             </span>
                           ) : (
@@ -1879,6 +1881,7 @@ export const AdminDashboard: React.FC = () => {
                       { label: "Cloud Engineer", value: "Cloud Engineer", badge: "Cloud & DevOps" },
                       { label: "AI Engineer", value: "AI Engineer", badge: "AI, RAG & ML" },
                       { label: "Digital Marketing", value: "Digital Marketing", badge: "Growth & SEO" },
+                      { label: "Cybersecurity", value: "Cybersecurity", badge: "Threat & AppSec" },
                     ]}
                     placeholder="Filter by Track"
                   />
@@ -2128,6 +2131,8 @@ export const AdminDashboard: React.FC = () => {
                                   <span>AI Engineer</span>
                                 ) : att.user?.position === "Digital Marketing" ? (
                                   <span>Digital Marketing</span>
+                                ) : att.user?.position === "Cybersecurity" ? (
+                                  <span>Cybersecurity</span>
                                 ) : (
                                   <span>Software Dev</span>
                                 )}

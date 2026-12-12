@@ -38,7 +38,7 @@ export const Register: React.FC = () => {
   const [department, setDepartment] = useState("");
   const [rollNumber, setRollNumber] = useState("");
   const [position, setPosition] = useState<
-    "Software Developer" | "Data Analyst" | "Network Engineer" | "Cloud Engineer" | "AI Engineer" | "Digital Marketing"
+    "Software Developer" | "Data Analyst" | "Network Engineer" | "Cloud Engineer" | "AI Engineer" | "Digital Marketing" | "Cybersecurity"
   >("Software Developer");
   const [dob, setDob] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
@@ -508,6 +508,37 @@ export const Register: React.FC = () => {
                     </div>
                     <div className="text-xs text-slate-600 mt-1 font-normal leading-snug">
                       Performance Marketing, SEO Strategy & Growth Analytics
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPosition("Cybersecurity")}
+                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-start gap-3.5 ${
+                    position === "Cybersecurity"
+                      ? "border-[#16499c] bg-[#eff5ff] ring-2 ring-[#16499c]/20 shadow-sm"
+                      : "border-slate-200 hover:border-slate-300 bg-white"
+                  }`}
+                >
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                      position === "Cybersecurity"
+                        ? "bg-[#16499c] text-white shadow-sm"
+                        : "bg-slate-100 text-slate-600"
+                    }`}
+                  >
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                      Cybersecurity
+                      {position === "Cybersecurity" && (
+                        <span className="w-2 h-2 rounded-full bg-[#16499c]"></span>
+                      )}
+                    </div>
+                    <div className="text-xs text-slate-600 mt-1 font-normal leading-snug">
+                      Threat Detection, Log Analysis, Web Security & Vulnerability Management
                     </div>
                   </div>
                 </button>

@@ -21,7 +21,7 @@ export const AddQuestionModal: React.FC<AddQuestionModalProps> = ({
     selectedAssessmentId || (assessments[0]?.id ?? "")
   );
   const [targetRole, setTargetRole] = useState<
-    "ALL" | "Software Developer" | "Data Analyst" | "Network Engineer" | "Cloud Engineer" | "AI Engineer" | "Digital Marketing"
+    "ALL" | "Software Developer" | "Data Analyst" | "Network Engineer" | "Cloud Engineer" | "AI Engineer" | "Digital Marketing" | "Cybersecurity"
   >("ALL");
   const [round, setRound] = useState<"ROUND_1_APTITUDE_VERBAL_WRITTEN" | "ROUND_2_CODING">(
     "ROUND_1_APTITUDE_VERBAL_WRITTEN"
@@ -203,6 +203,11 @@ export const AddQuestionModal: React.FC<AddQuestionModalProps> = ({
       label: "Network Engineer Track",
       description: "Protocols, Routing/Switching, Network Automation & Diagnostics",
     },
+    {
+      value: "Cybersecurity",
+      label: "Cybersecurity Track",
+      description: "Threat Detection, Log Analysis, Web Security & Vulnerability Management",
+    },
   ];
 
   // Round options for custom dropdown
@@ -235,6 +240,7 @@ export const AddQuestionModal: React.FC<AddQuestionModalProps> = ({
           { value: "SQL", label: "SQL Query Problem (Data Analyst Track)" },
           { value: "PYTHON", label: "Python Scripting Problem (Data Analyst & Network Track)" },
           { value: "NETWORKING", label: "Networking Problem / MCQ (Network Engineer Track)" },
+          { value: "CYBERSECURITY", label: "Cybersecurity Problem (Cybersecurity Track)" },
         ];
 
   return (

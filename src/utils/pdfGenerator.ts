@@ -302,6 +302,8 @@ export const generateCandidateScorecardPDF = (attempt: AssessmentAttempt) => {
           ? "RAG Pipelines, Vector Search & Core ML Logic"
           : attempt.user?.position === "Digital Marketing"
           ? "Performance Marketing, SEO Strategy & Growth Analytics"
+          : attempt.user?.position === "Cybersecurity"
+          ? "Threat Detection, Log Analysis, Web Security & Vulnerability Management"
           : "DSA Problem Solving & Algorithmic Coding",
         `${r2} Points (Cutoff: ${attempt.assessment?.cutoffRound2 ?? 30} Pts)`,
         attempt.status === "COMPLETED"

@@ -302,6 +302,7 @@ export const AssessmentRound2: React.FC = () => {
   const isCloudEngineer = candidateRole === "Cloud Engineer";
   const isAIEngineer = candidateRole === "AI Engineer";
   const isDigitalMarketing = candidateRole === "Digital Marketing";
+  const isCybersecurity = candidateRole === "Cybersecurity";
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -452,7 +453,7 @@ export const AssessmentRound2: React.FC = () => {
 
           // Strict role-based filtering:
           if (candidateRole === "Software Developer") {
-            r2 = r2.filter((q: any) => q.category !== "SQL" && q.targetRole !== "Data Analyst" && q.targetRole !== "Network Engineer" && q.targetRole !== "Cloud Engineer" && q.targetRole !== "AI Engineer" && q.targetRole !== "Digital Marketing");
+            r2 = r2.filter((q: any) => q.category !== "SQL" && q.targetRole !== "Data Analyst" && q.targetRole !== "Network Engineer" && q.targetRole !== "Cloud Engineer" && q.targetRole !== "AI Engineer" && q.targetRole !== "Digital Marketing" && q.targetRole !== "Cybersecurity");
           } else if (candidateRole === "Data Analyst") {
             r2 = r2.filter((q: any) => q.targetRole === "Data Analyst" || q.category === "SQL" || (q.targetRole === "ALL" && q.category === "PYTHON"));
           } else if (candidateRole === "Network Engineer") {
@@ -463,6 +464,8 @@ export const AssessmentRound2: React.FC = () => {
             r2 = r2.filter((q: any) => q.targetRole === "AI Engineer" || q.category === "AI");
           } else if (candidateRole === "Digital Marketing") {
             r2 = r2.filter((q: any) => q.targetRole === "Digital Marketing" || q.category === "DIGITAL_MARKETING");
+          } else if (candidateRole === "Cybersecurity") {
+            r2 = r2.filter((q: any) => q.targetRole === "Cybersecurity" || q.category === "CYBERSECURITY");
           } else {
             // General / default fallback: exclude SQL unless candidate is Data Analyst
             r2 = r2.filter((q: any) => q.category !== "SQL");
@@ -778,6 +781,8 @@ export const AssessmentRound2: React.FC = () => {
         isCloudEngineer ||
         isAIEngineer ||
         isDigitalMarketing ||
+        isCybersecurity ||
+        targetQ.category === "CYBERSECURITY" ||
         targetQ.category === "NETWORKING" ||
         targetQ.category === "CLOUD" ||
         targetQ.category === "AI" ||
@@ -1048,6 +1053,7 @@ export const AssessmentRound2: React.FC = () => {
               const isCloud = q.category === "CLOUD" || isCloudEngineer;
               const isAI = q.category === "AI" || isAIEngineer;
               const isMarketing = q.category === "DIGITAL_MARKETING" || isDigitalMarketing;
+              const isCyber = q.category === "CYBERSECURITY" || isCybersecurity;
               const isPython = q.category === "PYTHON";
               const label = isSQL
                 ? `🗄️ Task ${idx + 1}: SQL Query`
@@ -1059,6 +1065,8 @@ export const AssessmentRound2: React.FC = () => {
                 ? `🤖 Task ${idx + 1}: AI / ML Logic`
                 : isMarketing
                 ? `📈 Task ${idx + 1}: Marketing Analytics`
+                : isCyber
+                ? `🛡️ Task ${idx + 1}: Security Script`
                 : isPython
                 ? `🐍 Task ${idx + 1}: Python Script`
                 : `💻 Problem ${idx + 1}`;
@@ -1081,6 +1089,8 @@ export const AssessmentRound2: React.FC = () => {
                         ? "bg-purple-500 text-white shadow-md shadow-purple-500/20"
                         : isMarketing
                         ? "bg-rose-500 text-white shadow-md shadow-rose-500/20"
+                        : isCyber
+                        ? "bg-red-500 text-white shadow-md shadow-red-500/20"
                         : isPython
                         ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
                         : "bg-[#16499c] text-white shadow-md shadow-[#16499c]/20"
@@ -1449,6 +1459,8 @@ export const AssessmentRound2: React.FC = () => {
                       ? "Python 3 AI & Vector Search Engine"
                       : isDigitalMarketing
                       ? "Python 3 Marketing Analytics & ROI Engine"
+                      : isCybersecurity
+                      ? "Python 3 Security Analysis & Threat Detection Engine"
                       : isNetworkEngineer
                       ? "Python 3 Network Automation Environment"
                       : "Python 3 Algorithmic Environment"}
